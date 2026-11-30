@@ -1,0 +1,157 @@
+{
+  "model_name": "Ordinal LR (sklearn-cumulative-link)",
+  "model_class": "CumulativeLinkOrdinalClassifier",
+  "variant": "no_site",
+  "source_checkpoint": "models_no_site/ordinal_lr.pkl",
+  "source_scaler": "artifacts_no_site/scaler.pkl",
+  "source_encodings": "artifacts_no_site/label_encodings.json",
+  "feature_order": [
+    "DO",
+    "pH",
+    "ORP",
+    "Cond",
+    "Temp"
+  ],
+  "scaler": {
+    "type": "StandardScaler",
+    "mean": [
+      8.236869420556603,
+      9.888956911778239,
+      0.08139471761916997,
+      368.45667371918364,
+      25.672070341428494
+    ],
+    "scale": [
+      0.7573779771657502,
+      1.3440035252177207,
+      0.10630947704114747,
+      211.43729651856773,
+      2.936786081674979
+    ]
+  },
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "class_labels": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor",
+    "Very Poor"
+  ],
+  "class_to_index": {
+    "Excellent": 0,
+    "Good": 1,
+    "Fair": 2,
+    "Poor": 3,
+    "Very Poor": 4
+  },
+  "index_to_class": {
+    "0": "Excellent",
+    "1": "Good",
+    "2": "Fair",
+    "3": "Poor",
+    "4": "Very Poor"
+  },
+  "ordinal_thresholds": [
+    {
+      "index": 0,
+      "threshold_class_code": 0,
+      "threshold_class_label": "Excellent",
+      "event": "y > 0 (worse than Excellent)",
+      "coef": [
+        -0.842611816088263,
+        5.534968990474753,
+        -0.7729488127750974,
+        4.048406710453001,
+        5.131458272887906
+      ],
+      "intercept": 18.34923601768784
+    },
+    {
+      "index": 1,
+      "threshold_class_code": 1,
+      "threshold_class_label": "Good",
+      "event": "y > 1 (worse than Good)",
+      "coef": [
+        -2.9282437156527625,
+        30.322135717848973,
+        3.898186180300292,
+        -1.0483873975127256,
+        2.995614955999435
+      ],
+      "intercept": 25.664011780811613
+    },
+    {
+      "index": 2,
+      "threshold_class_code": 2,
+      "threshold_class_label": "Fair",
+      "event": "y > 2 (worse than Fair)",
+      "coef": [
+        -5.534998165990726,
+        27.827385844110896,
+        0.40602979479147405,
+        -1.126553485927512,
+        0.9361726771751373
+      ],
+      "intercept": -1.8076726092604511
+    },
+    {
+      "index": 3,
+      "threshold_class_code": 3,
+      "threshold_class_label": "Poor",
+      "event": "y > 3 (worse than Poor)",
+      "coef": [
+        -2.60611089274255,
+        16.312395649467817,
+        2.3233119027878613,
+        -1.3224645703110405,
+        -2.3841795973142004
+      ],
+      "intercept": -16.388570435636368
+    }
+  ],
+  "training_range": {
+    "DO": [
+      7.008,
+      19.919
+    ],
+    "pH": [
+      6.906,
+      13.977
+    ],
+    "ORP": [
+      -0.824,
+      0.236
+    ],
+    "Cond": [
+      0.045,
+      968.389
+    ],
+    "Temp": [
+      15.909,
+      32.516
+    ]
+  },
+  "wqi_cuts": [
+    10.0,
+    20.0,
+    30.0,
+    40.0
+  ],
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "class_weight": {
+      "0": 11.337825421133232,
+      "1": 1.4115538608198284,
+      "2": 0.4722436612980386,
+      "3": 0.8608336724609035,
+      "4": 1.0820812627886582
+    }
+  }
+}

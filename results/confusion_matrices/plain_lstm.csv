@@ -1,0 +1,6 @@
+true_class,pred_Excellent,pred_Good,pred_Fair,pred_Poor,pred_Very_Poor
+Excellent,484,0,0,0,0
+Good,0,874,906,0,0
+Fair,0,7,4130,290,723
+Poor,0,0,1213,1315,0
+Very Poor,0,0,0,0,953
