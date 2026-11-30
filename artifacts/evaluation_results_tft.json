@@ -1,0 +1,223 @@
+[
+  {
+    "n": 10652,
+    "accuracy": 0.9014,
+    "macro_f1": 0.9335,
+    "weighted_f1": 0.9041,
+    "ordinal_mae": 0.0986,
+    "per_class_f1": {
+      "Excellent": 0.9608,
+      "Good": 0.9877,
+      "Fair": 0.8889,
+      "Poor": 0.8301,
+      "Very Poor": 1.0
+    },
+    "confusion_matrix": [
+      [
+        429,
+        35,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1728,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        4061,
+        1007,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2460,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        924
+      ]
+    ],
+    "per_site": {
+      "Ganga": {
+        "n": 3467,
+        "accuracy": 0.6995,
+        "macro_f1": 0.7558,
+        "weighted_f1": 0.6861,
+        "ordinal_mae": 0.3005,
+        "per_class_f1": {
+          "Excellent": 0.9608,
+          "Good": null,
+          "Fair": 0.5905,
+          "Poor": 0.7161,
+          "Very Poor": null
+        },
+        "confusion_matrix": [
+          [
+            429,
+            35,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            726,
+            1007,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1270,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "Sangam": {
+        "n": 7185,
+        "accuracy": 0.9989,
+        "macro_f1": 0.9991,
+        "weighted_f1": 0.9989,
+        "ordinal_mae": 0.0011,
+        "per_class_f1": {
+          "Excellent": null,
+          "Good": 0.9977,
+          "Fair": 0.9988,
+          "Poor": 1.0,
+          "Very Poor": 1.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1728,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            3335,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1190,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            924
+          ]
+        ]
+      }
+    },
+    "model": "TFT (Temporal Fusion Transformer)",
+    "model_type": "sequence",
+    "train_time_sec": 433.9,
+    "epochs_run": 13,
+    "variable_importance": {
+      "pH": 0.5923,
+      "DO": 0.1194,
+      "Temp": 0.06,
+      "Cond": 0.0564,
+      "dow_cos": 0.0465,
+      "dow_sin": 0.0401,
+      "hour_cos": 0.036,
+      "hour_sin": 0.0288,
+      "ORP": 0.0205
+    },
+    "val": {
+      "n": 11947,
+      "accuracy": 0.9364,
+      "macro_f1": 0.9456,
+      "weighted_f1": 0.9354,
+      "ordinal_mae": 0.0636,
+      "per_class_f1": {
+        "Excellent": 1.0,
+        "Good": 0.9447,
+        "Fair": 0.8871,
+        "Poor": 0.9204,
+        "Very Poor": 0.976
+      },
+      "confusion_matrix": [
+        [
+          719,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3606,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          404,
+          2525,
+          215,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          1953,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          117,
+          2384
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,269 @@
+[
+  {
+    "n": 11022,
+    "accuracy": 0.9959,
+    "macro_f1": 0.9973,
+    "weighted_f1": 0.9959,
+    "ordinal_mae": 0.0041,
+    "per_class_f1": {
+      "Excellent": 1.0,
+      "Good": 0.9983,
+      "Fair": 0.9957,
+      "Poor": 0.9924,
+      "Very Poor": 1.0
+    },
+    "confusion_matrix": [
+      [
+        492,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1803,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        5175,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        33,
+        2536,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        971
+      ]
+    ],
+    "per_site": {
+      "Ganga": {
+        "n": 3634,
+        "accuracy": 0.9893,
+        "macro_f1": 0.9949,
+        "weighted_f1": 0.9893,
+        "ordinal_mae": 0.0107,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 1.0,
+          "Fair": 0.9891,
+          "Poor": 0.9854,
+          "Very Poor": 1.0
+        },
+        "confusion_matrix": [
+          [
+            492,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1766,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            33,
+            1317,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ]
+        ]
+      },
+      "Sangam": {
+        "n": 7388,
+        "accuracy": 0.9992,
+        "macro_f1": 0.9994,
+        "weighted_f1": 0.9992,
+        "ordinal_mae": 0.0008,
+        "per_class_f1": {
+          "Excellent": null,
+          "Good": 0.9983,
+          "Fair": 0.9991,
+          "Poor": 1.0,
+          "Very Poor": 1.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1801,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            3409,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1219,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            953
+          ]
+        ]
+      }
+    },
+    "model": "WQI Spline-GAM",
+    "model_type": "tabular (new)",
+    "train_time_sec": 1.0,
+    "wqi_rmse": 0.287,
+    "hyperparameters": {
+      "n_knots": 64,
+      "alpha": 1.0,
+      "val_macro_f1": 0.981,
+      "val_wqi_rmse": 0.687
+    },
+    "tuning": [
+      {
+        "n_knots": 24,
+        "alpha": 0.1,
+        "val_macro_f1": 0.9488,
+        "val_wqi_rmse": 1.077
+      },
+      {
+        "n_knots": 24,
+        "alpha": 1.0,
+        "val_macro_f1": 0.9494,
+        "val_wqi_rmse": 1.081
+      },
+      {
+        "n_knots": 32,
+        "alpha": 0.1,
+        "val_macro_f1": 0.9568,
+        "val_wqi_rmse": 0.968
+      },
+      {
+        "n_knots": 32,
+        "alpha": 1.0,
+        "val_macro_f1": 0.9584,
+        "val_wqi_rmse": 0.965
+      },
+      {
+        "n_knots": 48,
+        "alpha": 0.1,
+        "val_macro_f1": 0.9721,
+        "val_wqi_rmse": 0.821
+      },
+      {
+        "n_knots": 48,
+        "alpha": 1.0,
+        "val_macro_f1": 0.9745,
+        "val_wqi_rmse": 0.812
+      },
+      {
+        "n_knots": 64,
+        "alpha": 0.1,
+        "val_macro_f1": 0.9808,
+        "val_wqi_rmse": 0.686
+      },
+      {
+        "n_knots": 64,
+        "alpha": 1.0,
+        "val_macro_f1": 0.981,
+        "val_wqi_rmse": 0.687
+      }
+    ],
+    "sigma": 0.687,
+    "val": {
+      "n": 12353,
+      "accuracy": 0.9738,
+      "macro_f1": 0.981,
+      "weighted_f1": 0.9737,
+      "ordinal_mae": 0.0262,
+      "per_class_f1": {
+        "Excellent": 1.0,
+        "Good": 0.9594,
+        "Fair": 0.9487,
+        "Poor": 0.9975,
+        "Very Poor": 0.9996
+      },
+      "confusion_matrix": [
+        [
+          749,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3711,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          314,
+          2976,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          2030,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2563
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "feature_order": [
+    "DO",
+    "pH",
+    "ORP",
+    "Cond",
+    "Temp",
+    "Site_enc"
+  ],
+  "status": {
+    "Excellent": 0,
+    "Good": 1,
+    "Fair": 2,
+    "Poor": 3,
+    "Very Poor": 4
+  },
+  "status_inverse": {
+    "0": "Excellent",
+    "1": "Good",
+    "2": "Fair",
+    "3": "Poor",
+    "4": "Very Poor"
+  },
+  "site": {
+    "Ganga": 0,
+    "Sangam": 1
+  },
+  "wqi_cuts": [
+    10.0,
+    20.0,
+    30.0,
+    40.0
+  ],
+  "training_range": {
+    "DO": [
+      7.008,
+      19.919
+    ],
+    "pH": [
+      6.906,
+      13.977
+    ],
+    "ORP": [
+      -0.824,
+      0.236
+    ],
+    "Cond": [
+      0.045,
+      968.389
+    ],
+    "Temp": [
+      15.909,
+      32.516
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "window_len": 30,
+  "sensor_features": [
+    "DO",
+    "pH",
+    "ORP",
+    "Cond",
+    "Temp"
+  ],
+  "temporal_features": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "total_features_per_step": 9,
+  "static_features": [
+    "Site_enc"
+  ],
+  "n_train_windows": 69564,
+  "n_train_rows": 69123,
+  "n_val_windows": 14775,
+  "n_val_rows": 14833,
+  "n_test_windows": 14877,
+  "n_test_rows": 14935
+}

@@ -1,0 +1,5 @@
+{
+  "model_name": "WQI Spline-GAM",
+  "macro_f1": 0.9982,
+  "ordinal_mae": 0.0027
+}

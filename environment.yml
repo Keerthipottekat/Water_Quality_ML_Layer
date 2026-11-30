@@ -1,0 +1,47 @@
+name: river_water_quality
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  # Data & numerics
+  - numpy=1.26.*
+  - pandas=2.2.*
+  - pyarrow           # parquet I/O
+  - scipy
+  # Visualisation
+  - matplotlib
+  - seaborn
+  # ML core
+  - scikit-learn=1.4.*
+  - imbalanced-learn
+  # Gradient-boosted trees (CPU-only XGBoost)
+  - xgboost
+  - lightgbm
+  # Ordinal regression fallback
+  - statsmodels
+  # Deep learning — GPU if available (see note below)
+  # On native Windows: tensorflow >= 2.11 uses CPU only.
+  # For GPU on Windows: install tensorflow-directml-plugin (pip, see below)
+  # For GPU on WSL2/Linux: use tensorflow[and-cuda] instead.
+  - tensorflow
+  # PyTorch -- 09_train_tft_torch.py (CPU build is fine; see pytorch.org for CUDA)
+  - pytorch
+  # Persistence
+  - joblib
+  # Field station / reports
+  - flask
+  - flask-cors
+  - requests
+  - pyserial
+  - python-docx
+  # Notebook (optional exploration)
+  - jupyter
+  - ipykernel
+  - pip:
+    # Primary ordinal regression library
+    - mord
+    # GPU support on native Windows (DX12/DirectML — works with RTX 5050 on Windows 11)
+    # Uncomment the line below if you want GPU training without WSL2:
+    # - tensorflow-directml-plugin

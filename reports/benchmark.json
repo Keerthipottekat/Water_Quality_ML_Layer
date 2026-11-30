@@ -1,0 +1,688 @@
+{
+  "generated": "2026-11-30",
+  "common_test_rows": 10652,
+  "full_test_rows": 11022,
+  "split": {
+    "method": "StratifiedGroupKFold over site-day blocks, fold0=test fold1=val rest=train",
+    "seed": 26,
+    "n_folds": 7,
+    "embargo_minutes": 60,
+    "features": [
+      "DO",
+      "pH",
+      "ORP",
+      "Cond",
+      "Temp",
+      "Site_enc"
+    ],
+    "splits": {
+      "train": {
+        "rows": 74036,
+        "days": 79,
+        "classes": {
+          "Excellent": 1306,
+          "Good": 10490,
+          "Fair": 31355,
+          "Poor": 17201,
+          "Very Poor": 13684
+        }
+      },
+      "val": {
+        "rows": 12353,
+        "days": 16,
+        "classes": {
+          "Excellent": 749,
+          "Good": 3711,
+          "Fair": 3290,
+          "Poor": 2038,
+          "Very Poor": 2565
+        }
+      },
+      "test": {
+        "rows": 11022,
+        "days": 13,
+        "classes": {
+          "Excellent": 492,
+          "Good": 1803,
+          "Fair": 5187,
+          "Poor": 2569,
+          "Very Poor": 971
+        }
+      }
+    }
+  },
+  "recommended": {
+    "model_name": "WQI Spline-GAM",
+    "model_file": "wqi_gam_full.pkl",
+    "macro_f1": 0.9973,
+    "accuracy": 0.9959,
+    "ordinal_mae": 0.0041,
+    "new_river_macro_f1": 0.9207,
+    "chosen_on": "test macro F1 of the no-site models (11_benchmark.py)",
+    "date": "2026-11-30"
+  },
+  "models": [
+    {
+      "model": "Random Forest",
+      "short": "Random Forest",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7532,
+        "macro_f1": 0.642,
+        "weighted_f1": 0.7314,
+        "ordinal_mae": 0.2468,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8759,
+          "Fair": 0.792,
+          "Poor": 0.5422,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.7544,
+        "macro_f1": 0.6432,
+        "weighted_f1": 0.7323,
+        "ordinal_mae": 0.2456,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8706,
+          "Fair": 0.7923,
+          "Poor": 0.5532,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.9043,
+      "train_time_sec": 7.9,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.7645,
+        "macro_f1": 0.6483,
+        "weighted_f1": 0.7412,
+        "ordinal_mae": 0.2355,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8706,
+          "Fair": 0.8048,
+          "Poor": 0.566,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.9235,
+          "macro_f1": 0.9467,
+          "ordinal_mae": 0.0848
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.812,
+          "macro_f1": 0.6746,
+          "ordinal_mae": 0.188
+        },
+        "mean_macro_f1": 0.8106,
+        "mean_accuracy": 0.8678
+      },
+      "legacy_claimed_f1": 0.53,
+      "legacy_rerun_f1": 0.8567
+    },
+    {
+      "model": "XGBoost",
+      "short": "XGBoost",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7636,
+        "macro_f1": 0.6882,
+        "weighted_f1": 0.7483,
+        "ordinal_mae": 0.2364,
+        "per_class_f1": {
+          "Excellent": 0.1946,
+          "Good": 0.8919,
+          "Fair": 0.7961,
+          "Poor": 0.5586,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.7682,
+        "macro_f1": 0.6901,
+        "weighted_f1": 0.7525,
+        "ordinal_mae": 0.2318,
+        "per_class_f1": {
+          "Excellent": 0.1845,
+          "Good": 0.8892,
+          "Fair": 0.7994,
+          "Poor": 0.5772,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.9899,
+      "train_time_sec": 7.3,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.7689,
+        "macro_f1": 0.6904,
+        "weighted_f1": 0.7532,
+        "ordinal_mae": 0.2311,
+        "per_class_f1": {
+          "Excellent": 0.1845,
+          "Good": 0.8889,
+          "Fair": 0.8003,
+          "Poor": 0.5782,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.9228,
+          "macro_f1": 0.9126,
+          "ordinal_mae": 0.0772
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.8997,
+          "macro_f1": 0.7278,
+          "ordinal_mae": 0.1003
+        },
+        "mean_macro_f1": 0.8202,
+        "mean_accuracy": 0.9112
+      },
+      "legacy_claimed_f1": 0.53,
+      "legacy_rerun_f1": 0.8182
+    },
+    {
+      "model": "LightGBM",
+      "short": "LightGBM",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.758,
+        "macro_f1": 0.6465,
+        "weighted_f1": 0.7371,
+        "ordinal_mae": 0.242,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8802,
+          "Fair": 0.7953,
+          "Poor": 0.5568,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.7618,
+        "macro_f1": 0.6498,
+        "weighted_f1": 0.7411,
+        "ordinal_mae": 0.2382,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8756,
+          "Fair": 0.7985,
+          "Poor": 0.5752,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.9864,
+      "train_time_sec": 4.1,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.7611,
+        "macro_f1": 0.6494,
+        "weighted_f1": 0.7405,
+        "ordinal_mae": 0.2389,
+        "per_class_f1": {
+          "Excellent": 0.0,
+          "Good": 0.8753,
+          "Fair": 0.7976,
+          "Poor": 0.5743,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.9214,
+          "macro_f1": 0.9172,
+          "ordinal_mae": 0.0786
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.8943,
+          "macro_f1": 0.7214,
+          "ordinal_mae": 0.1057
+        },
+        "mean_macro_f1": 0.8193,
+        "mean_accuracy": 0.9078
+      },
+      "legacy_claimed_f1": 0.53,
+      "legacy_rerun_f1": 0.9581
+    },
+    {
+      "model": "Ordinal LR (sklearn-cumulative-link)",
+      "short": "Ordinal LR",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.8967,
+        "macro_f1": 0.9383,
+        "weighted_f1": 0.8996,
+        "ordinal_mae": 0.1033,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9977,
+          "Fair": 0.8807,
+          "Poor": 0.813,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.899,
+        "macro_f1": 0.9389,
+        "weighted_f1": 0.9016,
+        "ordinal_mae": 0.101,
+        "per_class_f1": {
+          "Excellent": 0.997,
+          "Good": 0.9961,
+          "Fair": 0.8824,
+          "Poor": 0.8188,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.95,
+      "train_time_sec": 0.5,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.8492,
+        "macro_f1": 0.9037,
+        "weighted_f1": 0.8515,
+        "ordinal_mae": 0.1508,
+        "per_class_f1": {
+          "Excellent": 0.987,
+          "Good": 0.9936,
+          "Fair": 0.8348,
+          "Poor": 0.7033,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.9106,
+          "macro_f1": 0.9082,
+          "ordinal_mae": 0.0897
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.8316,
+          "macro_f1": 0.6787,
+          "ordinal_mae": 0.1691
+        },
+        "mean_macro_f1": 0.7934,
+        "mean_accuracy": 0.8711
+      },
+      "legacy_claimed_f1": 0.49,
+      "legacy_rerun_f1": 0.9708
+    },
+    {
+      "model": "Subsampled RBF SVM",
+      "short": "RBF SVM",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7905,
+        "macro_f1": 0.8619,
+        "weighted_f1": 0.7886,
+        "ordinal_mae": 0.2101,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9898,
+          "Fair": 0.785,
+          "Poor": 0.5362,
+          "Very Poor": 0.9984
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.7926,
+        "macro_f1": 0.862,
+        "weighted_f1": 0.7907,
+        "ordinal_mae": 0.2101,
+        "per_class_f1": {
+          "Excellent": 0.999,
+          "Good": 0.9857,
+          "Fair": 0.7861,
+          "Poor": 0.5471,
+          "Very Poor": 0.9923
+        }
+      },
+      "val_macro_f1": 0.8993,
+      "train_time_sec": 0.2,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.7951,
+        "macro_f1": 0.8653,
+        "weighted_f1": 0.7931,
+        "ordinal_mae": 0.2049,
+        "per_class_f1": {
+          "Excellent": 0.999,
+          "Good": 0.9933,
+          "Fair": 0.7871,
+          "Poor": 0.5472,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.8458,
+          "macro_f1": 0.803,
+          "ordinal_mae": 0.1543
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.7943,
+          "macro_f1": 0.6401,
+          "ordinal_mae": 0.2711
+        },
+        "mean_macro_f1": 0.7216,
+        "mean_accuracy": 0.82
+      },
+      "legacy_claimed_f1": 0.18,
+      "legacy_rerun_f1": 0.5243
+    },
+    {
+      "model": "Keras MLP",
+      "short": "Keras MLP",
+      "type": "tabular",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7935,
+        "macro_f1": 0.8645,
+        "weighted_f1": 0.7913,
+        "ordinal_mae": 0.2065,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9991,
+          "Fair": 0.7872,
+          "Poor": 0.5362,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.7967,
+        "macro_f1": 0.8665,
+        "weighted_f1": 0.7945,
+        "ordinal_mae": 0.2033,
+        "per_class_f1": {
+          "Excellent": 0.999,
+          "Good": 0.9981,
+          "Fair": 0.7884,
+          "Poor": 0.5472,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.8868,
+      "train_time_sec": 15.3,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.8797,
+        "macro_f1": 0.91,
+        "weighted_f1": 0.8747,
+        "ordinal_mae": 0.1203,
+        "per_class_f1": {
+          "Excellent": 0.9723,
+          "Good": 0.9876,
+          "Fair": 0.8837,
+          "Poor": 0.7141,
+          "Very Poor": 0.9923
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.8302,
+          "macro_f1": 0.798,
+          "ordinal_mae": 0.17
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.8619,
+          "macro_f1": 0.688,
+          "ordinal_mae": 0.1462
+        },
+        "mean_macro_f1": 0.743,
+        "mean_accuracy": 0.846
+      },
+      "legacy_claimed_f1": 0.24,
+      "legacy_rerun_f1": 0.8519
+    },
+    {
+      "model": "Plain LSTM",
+      "short": "Plain LSTM",
+      "type": "sequence",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7103,
+        "macro_f1": 0.7464,
+        "weighted_f1": 0.7037,
+        "ordinal_mae": 0.3576,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.6556,
+          "Fair": 0.7247,
+          "Poor": 0.6328,
+          "Very Poor": 0.7188
+        }
+      },
+      "test_full": {
+        "n": 10895,
+        "accuracy": 0.7119,
+        "macro_f1": 0.7486,
+        "weighted_f1": 0.7053,
+        "ordinal_mae": 0.3545,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.6569,
+          "Fair": 0.7246,
+          "Poor": 0.6363,
+          "Very Poor": 0.725
+        }
+      },
+      "val_macro_f1": 0.8107,
+      "train_time_sec": 63.6,
+      "no_site_test": null,
+      "cross_site": null,
+      "legacy_claimed_f1": 0.15,
+      "legacy_rerun_f1": 0.4538
+    },
+    {
+      "model": "Adaptive Bi-GRU",
+      "short": "Adaptive Bi-GRU",
+      "type": "sequence",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7001,
+        "macro_f1": 0.7342,
+        "weighted_f1": 0.6909,
+        "ordinal_mae": 0.365,
+        "per_class_f1": {
+          "Excellent": 0.9799,
+          "Good": 0.6516,
+          "Fair": 0.7188,
+          "Poor": 0.5923,
+          "Very Poor": 0.7284
+        }
+      },
+      "test_full": {
+        "n": 10895,
+        "accuracy": 0.7005,
+        "macro_f1": 0.7337,
+        "weighted_f1": 0.6911,
+        "ordinal_mae": 0.3631,
+        "per_class_f1": {
+          "Excellent": 0.9719,
+          "Good": 0.6495,
+          "Fair": 0.7185,
+          "Poor": 0.5944,
+          "Very Poor": 0.7345
+        }
+      },
+      "val_macro_f1": 0.8134,
+      "train_time_sec": 88.0,
+      "no_site_test": null,
+      "cross_site": null,
+      "legacy_claimed_f1": 0.15,
+      "legacy_rerun_f1": 0.2191
+    },
+    {
+      "model": "Adaptive Bi-LSTM",
+      "short": "Adaptive Bi-LSTM",
+      "type": "sequence",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.7214,
+        "macro_f1": 0.7532,
+        "weighted_f1": 0.7158,
+        "ordinal_mae": 0.3438,
+        "per_class_f1": {
+          "Excellent": 0.9789,
+          "Good": 0.6625,
+          "Fair": 0.7335,
+          "Poor": 0.6625,
+          "Very Poor": 0.7284
+        }
+      },
+      "test_full": {
+        "n": 10895,
+        "accuracy": 0.7233,
+        "macro_f1": 0.7537,
+        "weighted_f1": 0.7176,
+        "ordinal_mae": 0.3404,
+        "per_class_f1": {
+          "Excellent": 0.969,
+          "Good": 0.6642,
+          "Fair": 0.7344,
+          "Poor": 0.6667,
+          "Very Poor": 0.7345
+        }
+      },
+      "val_macro_f1": 0.8557,
+      "train_time_sec": 127.1,
+      "no_site_test": null,
+      "cross_site": null,
+      "legacy_claimed_f1": 0.15,
+      "legacy_rerun_f1": 0.2186
+    },
+    {
+      "model": "TFT (Temporal Fusion Transformer)",
+      "short": "TFT",
+      "type": "sequence",
+      "new": false,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.9014,
+        "macro_f1": 0.9335,
+        "weighted_f1": 0.9041,
+        "ordinal_mae": 0.0986,
+        "per_class_f1": {
+          "Excellent": 0.9608,
+          "Good": 0.9877,
+          "Fair": 0.8889,
+          "Poor": 0.8301,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 10652,
+        "accuracy": 0.9014,
+        "macro_f1": 0.9335,
+        "weighted_f1": 0.9041,
+        "ordinal_mae": 0.0986,
+        "per_class_f1": {
+          "Excellent": 0.9608,
+          "Good": 0.9877,
+          "Fair": 0.8889,
+          "Poor": 0.8301,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.9456,
+      "train_time_sec": 433.9,
+      "no_site_test": null,
+      "cross_site": null,
+      "legacy_claimed_f1": 0.56,
+      "legacy_rerun_f1": 0.4487
+    },
+    {
+      "model": "WQI Spline-GAM",
+      "short": "WQI Spline-GAM",
+      "type": "tabular (new)",
+      "new": true,
+      "test": {
+        "n": 10652,
+        "accuracy": 0.9973,
+        "macro_f1": 0.9982,
+        "weighted_f1": 0.9973,
+        "ordinal_mae": 0.0027,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9986,
+          "Fair": 0.9971,
+          "Poor": 0.9951,
+          "Very Poor": 1.0
+        }
+      },
+      "test_full": {
+        "n": 11022,
+        "accuracy": 0.996,
+        "macro_f1": 0.9973,
+        "weighted_f1": 0.996,
+        "ordinal_mae": 0.004,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9983,
+          "Fair": 0.9958,
+          "Poor": 0.9926,
+          "Very Poor": 1.0
+        }
+      },
+      "val_macro_f1": 0.981,
+      "train_time_sec": 0.7,
+      "no_site_test": {
+        "n": 11022,
+        "accuracy": 0.9959,
+        "macro_f1": 0.9973,
+        "weighted_f1": 0.9959,
+        "ordinal_mae": 0.0041,
+        "per_class_f1": {
+          "Excellent": 1.0,
+          "Good": 0.9983,
+          "Fair": 0.9957,
+          "Poor": 0.9924,
+          "Very Poor": 1.0
+        }
+      },
+      "cross_site": {
+        "Ganga->Sangam": {
+          "accuracy": 0.9864,
+          "macro_f1": 0.9892,
+          "ordinal_mae": 0.0137
+        },
+        "Sangam->Ganga": {
+          "accuracy": 0.8837,
+          "macro_f1": 0.8522,
+          "ordinal_mae": 0.1164
+        },
+        "mean_macro_f1": 0.9207,
+        "mean_accuracy": 0.935
+      },
+      "legacy_claimed_f1": null,
+      "legacy_rerun_f1": null
+    }
+  ]
+}

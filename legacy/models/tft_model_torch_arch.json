@@ -1,0 +1,9 @@
+{
+  "window_len": 30,
+  "n_features": 9,
+  "n_classes": 5,
+  "hidden_dim": 64,
+  "n_heads": 4,
+  "lstm_units": 64,
+  "dropout": 0.2
+}

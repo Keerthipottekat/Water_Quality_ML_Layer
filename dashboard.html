@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Palette: the Kerala field. Monsoon grey-blue ground, laterite red,
+     backwater teal, turmeric. The quality scale is a diverging ramp —
+     backwater teal for clean water, laterite earth for polluted, a
+     neutral silt grey at the midpoint.
+     Series colours validated for colour-blind separation and >=3:1
+     contrast against this ground.
+     ------------------------------------------------------------------ */
+  :root {
+    --paper:   #eef2f4;
+    --panel:   #ffffff;
+    --sunk:    #e4eaec;
+
+    --ink:     #16202a;
+    --ink-2:   #4e5e67;
+    --ink-3:   #7c8d94;
+    --rule:    rgba(22, 32, 42, 0.14);
+    --rule-2:  rgba(22, 32, 42, 0.06);
+
+    --s-ph:    #008b80;
+    --s-temp:  #b37d00;
+    --s-ec:    #2e5bbf;
+    --s-tds:   #c0392b;
+    --s-level: #7b4fbf;
+
+    --q0: #00695f;  /* Excellent */
+    --q1: #2e8f7c;  /* Good      */
+    --q2: #8c9496;  /* Fair      */
+    --q3: #c8714a;  /* Poor      */
+    --q4: #a8372a;  /* Very Poor */
+
+    --warn: #b37d00;
+    --bad:  #a8372a;
+    --ok:   #00695f;
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans:  "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px 80px; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap;
+    padding: 34px 0 18px; border-bottom: 2px solid var(--ink);
+  }
+  .masthead h1 {
+    font-family: var(--serif); font-weight: 400; font-size: 40px;
+    line-height: 1; letter-spacing: -0.015em; margin: 0;
+  }
+  .masthead .tagline {
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: 17px; color: var(--ink-2); margin-top: 7px;
+  }
+  .masthead .right { margin-left: auto; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+  .dot.live { background: var(--ok); }
+  .dot.bad  { background: var(--bad); }
+  .dot.warn { background: var(--warn); }
+  .clock { font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 40px; }
+  .label {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 19px; color: var(--ink-2); margin: 0 0 14px;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--rule);
+    border-radius: 4px; padding: 24px 26px;
+  }
+
+  /* ---------- the verdict ---------- */
+  .assess { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .verdict {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(46px, 7.5vw, 76px); line-height: 1;
+    letter-spacing: -0.03em; margin: 4px 0 6px;
+  }
+  .verdict.pending {
+    font-size: clamp(21px, 3vw, 27px); font-style: italic;
+    font-weight: 300; color: var(--ink-2); line-height: 1.3;
+  }
+  .verdict-tag {
+    display: inline-block; padding: 3px 12px; border-radius: 2px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #fff;
+  }
+
+  /* the five-step diverging scale */
+  .scale { display: flex; gap: 2px; margin-top: 24px; }
+  .step { flex: 1; min-width: 0; }
+  .step .bar { height: 10px; border-radius: 1px; background: var(--sunk); }
+  .step.on .bar { background: var(--c); height: 16px; margin-top: -6px; }
+  .step .nm {
+    display: block; margin-top: 8px; font-size: 11.5px; color: var(--ink-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .step.on .nm { color: var(--ink); font-weight: 700; }
+
+  /* ---------- probability ---------- */
+  .prob { display: grid; grid-template-columns: 78px 1fr 44px; align-items: center; gap: 11px; margin-bottom: 9px; }
+  .prob .lbl { font-size: 13.5px; color: var(--ink-2); }
+  .prob .track { display: block; height: 9px; background: var(--sunk); border-radius: 1px; overflow: hidden; }
+  .prob .fill { display: block; height: 100%; background: var(--ink-3); transition: width .45s cubic-bezier(.4,0,.2,1); }
+  .prob .pct { font-size: 13px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .prob.top .lbl, .prob.top .pct { color: var(--ink); font-weight: 700; }
+
+  /* ---------- why panel: diverging push bars ---------- */
+  .why-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .why-row { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 14px; margin-bottom: 7px; }
+  .why-row .f { font-size: 13.5px; color: var(--ink-2); }
+  .push { position: relative; height: 20px; background: linear-gradient(90deg, transparent 49.7%, var(--rule) 49.7%, var(--rule) 50.3%, transparent 50.3%); }
+  .push i { position: absolute; top: 3px; height: 14px; border-radius: 1px; display: block; }
+  .push .v { position: absolute; top: 1px; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .axis-note { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+
+  /* ---------- live tiles ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .tile {
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 4px;
+    padding: 16px 18px 14px; min-width: 0; border-top: 3px solid var(--c);
+  }
+  .tile .nm { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+  .tile .val {
+    font-size: 32px; font-weight: 600; line-height: 1.1;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .tile .val.none { color: var(--ink-3); font-weight: 400; }
+  .tile .u { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 3px; }
+  .spark { display: block; width: 100%; height: 28px; margin-top: 6px; }
+  .chip {
+    display: inline-block; margin-top: 8px; padding: 1px 9px; border-radius: 2px;
+    font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    border: 1px solid var(--rule); color: var(--ink-3);
+  }
+  .chip.on { border-color: transparent; color: #fff; background: var(--c); }
+
+  @keyframes tick { from { background: #fff6d8; } to { background: transparent; } }
+  .flash { animation: tick .6s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .flash { animation: none; }
+    .prob .fill { transition: none; }
+  }
+
+  /* ---------- chart ---------- */
+  .chart-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .chart-head .spacer { flex: 1 1 auto; }
+  #chartSvg { display: block; width: 100%; height: auto; }
+
+  /* ---------- forms ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 5px; }
+  .field { margin-bottom: 14px; }
+  .inline { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .inline5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .hint { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+  .try-out { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule-2); }
+  .try-out .verdict { font-size: clamp(36px, 5vw, 52px); }
+  #tryLogBox tbody tr { cursor: pointer; }
+  #tryLogBox tbody tr:hover { background: var(--paper); }
+  input[type=text] {
+    width: 100%; padding: 10px 12px; border-radius: 3px;
+    background: #fff; color: var(--ink); border: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 16px; font-variant-numeric: tabular-nums;
+  }
+  input:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--s-ec); outline-offset: 2px;
+  }
+  input[aria-invalid="true"] { border-color: var(--bad); }
+  .err { color: var(--bad); font-size: 12.5px; margin-top: 4px; min-height: 1em; }
+  button {
+    padding: 10px 18px; border-radius: 3px; cursor: pointer;
+    background: var(--ink); color: #fff; border: 1px solid var(--ink);
+    font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  }
+  button:hover { background: #22303c; }
+  button.ghost { background: transparent; color: var(--ink-2); border-color: var(--rule); font-weight: 500; }
+  button.ghost:hover { color: var(--ink); border-color: var(--ink-3); background: transparent; }
+  button.ghost[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .muted { color: var(--ink-3); font-size: 13.5px; }
+  a { color: var(--s-ec); }
+  .note { color: var(--ink-2); font-size: 13.5px; margin: -2px 0 16px; max-width: 56ch; }
+  .banner {
+    border: 1px solid var(--rule); border-left: 3px solid var(--warn);
+    background: var(--panel); border-radius: 3px;
+    padding: 11px 15px; font-size: 14px; color: var(--ink-2); margin-top: 18px;
+  }
+  .banner.bad { border-left-color: var(--bad); }
+
+  /* ---------- samples table ---------- */
+  .tbl-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+  th { font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--rule); font-size: 12.5px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td .q { display: inline-block; padding: 1px 8px; border-radius: 2px; color: #fff; font-size: 11.5px; font-weight: 700; }
+
+  @media (max-width: 980px) {
+    .assess, .two { grid-template-columns: 1fr; }
+    .inline5 { grid-template-columns: repeat(3, 1fr); }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px 60px; }
+    .tiles { grid-template-columns: 1fr; }
+    .inline5 { grid-template-columns: 1fr 1fr; }
+    .masthead h1 { font-size: 31px; }
+    .step .nm { font-size: 9.5px; }
+    .why-row { grid-template-columns: 92px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <h1>River Station</h1>
+      <div class="tagline" id="tagline">Kerala river water quality &mdash; looking for the probe</div>
+    </div>
+    <div class="right">
+      <span class="pill"><span class="dot" id="dotProbe"></span><span id="txtProbe">probe</span></span>
+      <span class="pill"><span class="dot" id="dotBlynk"></span><span id="txtBlynk">Blynk</span></span>
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <div id="banners"></div>
+
+  <section>
+    <p class="label">Assessment</p>
+    <div class="assess">
+      <div class="panel">
+        <div class="verdict pending" id="verdict">Waiting for a reading</div>
+        <div id="verdictTag"></div>
+        <div class="scale" id="scale"></div>
+      </div>
+      <div class="panel">
+        <p class="label" style="font-size:16px;margin-bottom:14px;">How sure the model is</p>
+        <div id="probs"><div class="muted">No prediction yet.</div></div>
+        <div class="muted" id="modelLine" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Why this reading</p>
+    <div class="panel">
+      <div id="whyBody"><div class="muted">Appears once there is a prediction.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Live from the probe</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section>
+    <div class="chart-head">
+      <p class="label" style="margin:0;">This session</p>
+      <div class="spacer"></div>
+      <button class="ghost" id="svgBtn">Export SVG</button>
+      <button class="ghost" id="pngBtn">Export PNG</button>
+    </div>
+    <div class="panel" style="padding:20px 22px;">
+      <svg id="chartSvg" role="img" aria-label="Sensor readings over this session"></svg>
+      <div class="muted" id="chartNote" style="margin-top:8px;">Collecting readings&hellip;</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="panel">
+        <p class="label" style="font-size:16px;">Measured by hand</p>
+        <p class="note">
+          No sensor exists for these two. Take them from your Winkler titration
+          and your ORP meter. ORP is in volts, so 120&nbsp;mV is 0.12.
+        </p>
+        <div class="inline">
+          <div class="field">
+            <label for="doIn">Dissolved oxygen (mg/L)</label>
+            <input type="text" id="doIn" inputmode="decimal" autocomplete="off">
+            <div class="err" id="doErr"></div>
+          </div>
+          <div class="field">
+            <label for="orpIn">ORP (V)</label>
+            <input type="text" id="orpIn" inputmode="decimal" autocomplete="off">
+            <div class="err" id="orpErr"></div>
+          </div>
+        </div>
+        <button id="applyBtn">Update prediction</button>
+      </div>
+
+      <div class="panel">
+        <p class="label" style="font-size:16px;">Log this sample</p>
+        <p class="note">
+          Writes one row to samples.csv with all five model inputs, the
+          prediction, and whether the pH had settled.
+        </p>
+        <div class="inline">
+          <div class="field">
+            <label for="idIn">Sample ID</label>
+            <input type="text" id="idIn" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="siteIn">Site</label>
+            <input type="text" id="siteIn" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="notesIn">Notes</label>
+          <input type="text" id="notesIn" autocomplete="off">
+        </div>
+        <div class="row">
+          <button id="saveBtn">Save sample</button>
+          <span class="muted" id="saveMsg"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chart-head">
+      <p class="label" style="margin:0;">Saved samples</p>
+      <div class="spacer"></div>
+      <span class="muted" id="countLine">0 saved</span>
+      <a href="/api/log.csv">Download CSV</a>
+    </div>
+    <div class="panel" style="padding:6px 0 0;">
+      <div class="tbl-scroll" id="samplesBox">
+        <p class="muted" style="padding:18px 26px;">Nothing saved yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Test the model</p>
+    <div class="panel">
+      <p class="note" style="max-width:none;">
+        Type all five values and press Predict. This is a sandbox: it does not change
+        the live reading above, send anything to Blynk, or write to samples.csv.
+        Under each box is the range the model was trained on; outside it the answer
+        is shown but marked unreliable.
+      </p>
+      <div class="inline5" id="tryFields"></div>
+      <div class="row">
+        <button id="tryBtn">Predict</button>
+        <button class="ghost" id="tryLiveBtn">Use live reading</button>
+        <button class="ghost" id="tryClearBtn">Clear</button>
+      </div>
+      <div class="row" style="margin-top:14px;" id="tryExamples"></div>
+      <p class="hint" style="margin-top:8px;">
+        The examples reach each class the way the training data defines it. Poor and
+        Very Poor need pH 10 or more, which is rare in real rivers.
+      </p>
+      <div class="try-out" id="tryResult" hidden></div>
+    </div>
+    <div class="panel" style="padding:6px 0 0;margin-top:14px;" id="tryLogPanel" hidden>
+      <div class="chart-head" style="padding:12px 26px 0;">
+        <span class="muted">Tests this session (newest first). Click a row to load it again.</span>
+      </div>
+      <div class="tbl-scroll" id="tryLogBox"></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Model benchmark</p>
+    <p class="note" id="benchNote">Every model tried, tested on the same held-out days.</p>
+    <div class="panel" style="padding:6px 0 0;">
+      <div class="tbl-scroll" id="benchBox">
+        <p class="muted" style="padding:18px 26px;">No benchmark yet &mdash; run 11_benchmark.py.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const CLASSES = ["Excellent", "Good", "Fair", "Poor", "Very Poor"];
+// Mark colours: the diverging ramp, lightness-symmetric about a neutral middle.
+const QCOLOR = { "Excellent":"#00695f", "Good":"#2e8f7c", "Fair":"#8c9496", "Poor":"#c8714a", "Very Poor":"#a8372a" };
+// Text colours: same hues stepped dark enough to clear contrast as large type.
+// The neutral midpoint is the only one that needs it — as a mark it reads as
+// "middle of the scale", but as a word it read as "disabled".
+const QTEXT   = { "Excellent":"#00695f", "Good":"#1f7d6a", "Fair":"#5f6b6e", "Poor":"#b15630", "Very Poor":"#a8372a" };
+const POLLUTED = { "Poor": 1, "Very Poor": 1 };
+// Fixed diverging pair for the push bars, so direction is always read the
+// same way regardless of which two classes the boundary sits between.
+const PUSH_BETTER = "#00695f", PUSH_WORSE = "#a8372a";
+
+const MEANING = {
+  // Five sensors cannot detect germs or toxins, so no band claims drinking safety.
+  "Excellent": "Cleanest WQI band. Not a drinking-safety test.",
+  "Good": "Second-cleanest WQI band. Not a drinking-safety test.",
+  "Fair": "Needs treatment before use.",
+  "Poor": "Significant contamination.",
+  "Very Poor": "Severely polluted."
+};
+
+// Stacking order matters: these five were validated for colour-blind
+// separation in exactly this adjacency.
+const SERIES = [
+  { key:"ph",    name:"pH",           unit:"",        dp:2, color:"#008b80", chip:"stable" },
+  { key:"temp",  name:"Temperature",  unit:"°C", dp:1, color:"#b37d00" },
+  { key:"ec",    name:"Conductivity", unit:"µS/cm", dp:0, color:"#2e5bbf" },
+  { key:"tds",   name:"TDS",          unit:"ppm",     dp:0, color:"#c0392b" },
+  { key:"level", name:"Water level",  unit:"%",       dp:0, color:"#7b4fbf", chip:"wet" }
+];
+
+const INPUTS = [
+  { key:"ph",   label:"pH",               src:"probe",   dp:2, unit:"" },
+  { key:"ec",   label:"Conductivity",     src:"probe",   dp:0, unit:" µS/cm" },
+  { key:"temp", label:"Temperature",      src:"probe",   dp:1, unit:" °C" },
+  { key:"do",   label:"Dissolved oxygen", src:"by hand", dp:2, unit:" mg/L" },
+  { key:"orp",  label:"ORP",              src:"by hand", dp:3, unit:" V" }
+];
+
+let last = {};
+
+for (const id of ["doIn","orpIn"]) {
+  const el = document.getElementById(id);
+  // Typed but not yet sent: the 2-second refresh must leave it alone.
+  el.addEventListener("input", () => el.dataset.unsent = "1");
+  el.addEventListener("keydown", e => { if (e.key === "Enter") applyInputs(); });
+}
+
+function buildTiles() {
+  document.getElementById("tiles").innerHTML = SERIES.map(s => `
+    <div class="tile" style="--c:${s.color}">
+      <div class="nm">${s.name}</div>
+      <div class="val none" id="v_${s.key}">&mdash;</div>
+      <svg class="spark" id="sp_${s.key}" preserveAspectRatio="none" aria-hidden="true"></svg>
+      ${s.chip ? `<span class="chip" id="ch_${s.key}"></span>` : ""}
+    </div>`).join("");
+}
+
+function sparkline(svg, vals, color) {
+  if (vals.length < 2) { svg.innerHTML = ""; return; }
+  const w = 100, h = 28, pad = 3;
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  const pts = vals.map((v,i) => {
+    const x = (i/(vals.length-1))*w;
+    const y = h - pad - ((v-lo)/(hi-lo))*(h-pad*2);
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(" ");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.75"
+    vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>`;
+}
+
+/* ---- small-multiple session chart -------------------------------------
+   Five stacked panels sharing one time axis. Each panel keeps its own y
+   scale, because pH (0-14) and conductivity (hundreds) cannot honestly
+   share an axis. Everything is drawn with explicit SVG attributes rather
+   than CSS classes, so an exported file renders correctly on its own.  */
+function drawChart(hist) {
+  const svg = document.getElementById("chartSvg");
+  const note = document.getElementById("chartNote");
+  if (!hist || hist.length < 2) {
+    svg.innerHTML = ""; svg.removeAttribute("viewBox");
+    note.textContent = "Collecting readings…";
+    return;
+  }
+  const W = 1000, padL = 92, padR = 54, padT = 10, panelH = 66, gap = 10, axisH = 26;
+  const H = padT + SERIES.length * (panelH + gap) + axisH;
+  const plotW = W - padL - padR;
+  const t0 = hist[0].t, t1 = hist[hist.length-1].t;
+  const span = Math.max(t1 - t0, 1);
+  const X = t => padL + ((t - t0) / span) * plotW;
+
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+
+  SERIES.forEach((s, idx) => {
+    const top = padT + idx * (panelH + gap);
+    const vals = hist.map(h => h[s.key]).filter(v => v !== null && v !== undefined);
+    let lo = vals.length ? Math.min(...vals) : 0;
+    let hi = vals.length ? Math.max(...vals) : 1;
+    if (hi - lo < 1e-9) { lo -= 0.5; hi += 0.5; }
+    const padV = (hi - lo) * 0.14;
+    lo -= padV; hi += padV;
+    const Y = v => top + panelH - ((v - lo) / (hi - lo)) * panelH;
+
+    out += `<line x1="${padL}" y1="${top + panelH}" x2="${W - padR}" y2="${top + panelH}"
+             stroke="rgba(22,32,42,0.14)" stroke-width="1"/>`;
+    out += `<text x="${padL - 12}" y="${top + 12}" text-anchor="end" font-family="Public Sans, sans-serif"
+             font-size="12.5" font-weight="600" fill="#16202a">${s.name}</text>`;
+    out += `<text x="${padL - 12}" y="${top + 28}" text-anchor="end" font-family="Public Sans, sans-serif"
+             font-size="11" fill="#7c8d94">${s.unit || ""}</text>`;
+    out += `<text x="${W - padR + 8}" y="${top + 9}" font-family="Public Sans, sans-serif"
+             font-size="11" fill="#7c8d94">${hi.toFixed(s.dp)}</text>`;
+    out += `<text x="${W - padR + 8}" y="${top + panelH + 3}" font-family="Public Sans, sans-serif"
+             font-size="11" fill="#7c8d94">${lo.toFixed(s.dp)}</text>`;
+
+    const pts = [];
+    hist.forEach(h => {
+      const v = h[s.key];
+      if (v === null || v === undefined) return;
+      pts.push(`${X(h.t).toFixed(2)},${Y(v).toFixed(2)}`);
+    });
+    if (pts.length > 1) {
+      out += `<polyline points="${pts.join(" ")}" fill="none" stroke="${s.color}"
+               stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const lastPt = pts[pts.length-1].split(",");
+      out += `<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${s.color}"/>`;
+    }
+  });
+
+  const axisY = padT + SERIES.length * (panelH + gap) + 14;
+  const fmt = t => new Date(t * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+  out += `<text x="${padL}" y="${axisY}" font-family="Public Sans, sans-serif" font-size="11.5" fill="#7c8d94">${fmt(t0)}</text>`;
+  out += `<text x="${W - padR}" y="${axisY}" text-anchor="end" font-family="Public Sans, sans-serif"
+           font-size="11.5" fill="#7c8d94">${fmt(t1)}</text>`;
+
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.innerHTML = out;
+
+  const mins = Math.round((t1 - t0) / 60);
+  note.textContent = `${hist.length} readings over ${mins < 1 ? "under a minute" : mins + " min"}. Each panel has its own scale.`;
+}
+
+function exportSVG() {
+  const svg = document.getElementById("chartSvg");
+  if (!svg.getAttribute("viewBox")) return;
+  const s = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+  download(new Blob([s], {type:"image/svg+xml;charset=utf-8"}), "river-session.svg");
+}
+
+function exportPNG() {
+  const svg = document.getElementById("chartSvg");
+  if (!svg.getAttribute("viewBox")) return;
+  const vb = svg.getAttribute("viewBox").split(" ").map(Number);
+  const scale = 2;  // 2x so it stays crisp in a printed figure
+  const str = new XMLSerializer().serializeToString(svg);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = vb[2] * scale; c.height = vb[3] * scale;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => download(b, "river-session.png"), "image/png");
+  };
+  img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(str)));
+}
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function setVerdict(p) {
+  const el = document.getElementById("verdict");
+  const tag = document.getElementById("verdictTag");
+  if (p && p.ok) {
+    el.textContent = p.status;
+    el.className = "verdict";
+    el.style.color = QTEXT[p.status];
+    const polluted = POLLUTED[p.status];
+    tag.innerHTML = `<span class="verdict-tag" style="background:${polluted ? "#a8372a" : "#00695f"}">
+        ${polluted ? "Polluted" : "Not polluted"}</span>
+      <span class="muted" style="margin-left:12px;">${MEANING[p.status] || ""}${
+        p.wqi !== undefined ? " &middot; estimated WQI " + p.wqi : ""}</span>`;
+  } else {
+    el.textContent = (p && p.reason) || "Waiting for a reading";
+    el.className = "verdict pending";
+    el.style.color = "";
+    tag.innerHTML = "";
+  }
+  document.getElementById("scale").innerHTML = scaleHTML(p);
+}
+
+// The three pieces below are shared by the live assessment and the
+// "Test the model" panel, so both always look and read the same.
+function scaleHTML(p) {
+  return CLASSES.map(c => {
+    const on = p && p.ok && p.status === c;
+    return `<div class="step ${on ? "on" : ""}" style="--c:${QCOLOR[c]}">
+              <div class="bar"></div><span class="nm">${c}</span></div>`;
+  }).join("");
+}
+
+function probsHTML(p) {
+  if (!p || !p.ok || !p.probabilities)
+    return `<div class="muted">${(p && p.reason) || "No prediction yet."}</div>`;
+  return CLASSES.map(c => {
+    const v = p.probabilities[c] || 0, top = p.status === c;
+    const txt = v > 0 && v < 0.005 ? "<1%" : Math.round(v*100) + "%";
+    return `<div class="prob ${top ? "top" : ""}">
+      <span class="lbl">${c}</span>
+      <span class="track"><span class="fill" style="width:${(v*100).toFixed(1)}%;${top ? "background:"+QCOLOR[c] : ""}"></span></span>
+      <span class="pct">${txt}</span></div>`;
+  }).join("");
+}
+
+function setProbs(p) {
+  document.getElementById("probs").innerHTML = probsHTML(p);
+}
+
+function setWhy(s) {
+  document.getElementById("whyBody").innerHTML =
+    whyHTML(s.prediction, "Appears once there is a prediction.");
+}
+
+function whyHTML(p, empty) {
+  if (!p || !p.ok || !p.contributions)
+    return `<div class="muted">${(p && p.reason) || empty}</div>`;
+  const c = p.contributions;
+  const maxAbs = Math.max(...c.parts.map(x => Math.abs(x.push)), 0.001);
+  const rows = c.parts.map(x => {
+    const frac = Math.abs(x.push) / maxAbs * 48;
+    const pos = x.push > 0;
+    const style = pos
+      ? `left:50%;width:${frac}%;background:${PUSH_WORSE}`
+      : `right:50%;width:${frac}%;background:${PUSH_BETTER}`;
+    const lblStyle = pos ? `left:calc(50% + ${frac}% + 6px)` : `right:calc(50% + ${frac}% + 6px)`;
+    return `<div class="why-row">
+      <span class="f">${x.feature}</span>
+      <span class="push"><i style="${style}"></i><span class="v" style="${lblStyle}">${x.push > 0 ? "+" : ""}${x.push.toFixed(2)}</span></span>
+    </div>`;
+  }).join("");
+
+  const head = c.title
+    ? `<strong>${c.title}</strong>`
+    : `<span class="muted">The decision that picked this class:</span>
+       <strong>${c.better} vs ${c.worse}</strong>`;
+  const note = c.note || `The model is a stack of linear classifiers, so each bar is the exact
+      arithmetic it performed &mdash; the input&rsquo;s standardised value times its
+      weight &mdash; not an estimate made afterwards.`;
+  return `
+    <div class="why-head">${head}</div>
+    ${rows}
+    <div class="axis-note">
+      <span>&larr; pushes toward ${c.better}</span>
+      <span>pushes toward ${c.worse} &rarr;</span>
+    </div>
+    <p class="note" style="margin:16px 0 0;">${note}</p>`;
+}
+
+/* ---- Test the model ------------------------------------------------------
+   A sandbox: five typed values go to /api/try, which predicts and changes
+   nothing else. Results are kept only in this page, newest first.        */
+const TRY = [
+  { key:"DO",   label:"Dissolved oxygen", unit:"mg/L"  },
+  { key:"pH",   label:"pH",               unit:""      },
+  { key:"ORP",  label:"ORP",              unit:"V"     },
+  { key:"Cond", label:"Conductivity",     unit:"µS/cm" },
+  { key:"Temp", label:"Temperature",      unit:"°C"    }
+];
+// Checked against the model: each gives the named class.
+const EXAMPLES = {
+  "Excellent": { DO:9.5, pH:7.9,  ORP:0.10, Cond:390, Temp:27 },
+  "Good":      { DO:8.0, pH:7.9,  ORP:0.10, Cond:390, Temp:27 },
+  "Fair":      { DO:8.0, pH:9.0,  ORP:0.10, Cond:390, Temp:27 },
+  "Poor":      { DO:8.0, pH:10.0, ORP:0.10, Cond:390, Temp:27 },
+  "Very Poor": { DO:7.5, pH:11.5, ORP:0.10, Cond:390, Temp:27 }
+};
+let tryLog = [], lastState = null, rangesShown = false;
+
+function buildTry() {
+  document.getElementById("tryFields").innerHTML = TRY.map(f => `
+    <div class="field">
+      <label for="t_${f.key}">${f.label}${f.unit ? " (" + f.unit + ")" : ""}</label>
+      <input type="text" id="t_${f.key}" inputmode="decimal" autocomplete="off">
+      <div class="hint" id="th_${f.key}"></div>
+      <div class="err" id="te_${f.key}"></div>
+    </div>`).join("");
+  for (const f of TRY)
+    document.getElementById("t_" + f.key)
+      .addEventListener("keydown", e => { if (e.key === "Enter") runTry(); });
+  document.getElementById("tryExamples").innerHTML =
+    `<span class="muted">Examples:</span>` +
+    CLASSES.map(c => `<button class="ghost" data-ex="${c}">${c}</button>`).join("");
+}
+
+function showRanges(r) {
+  if (!r || rangesShown) return;
+  for (const f of TRY)
+    if (r[f.key]) document.getElementById("th_" + f.key).textContent =
+      `trained on ${r[f.key][0]} to ${r[f.key][1]}`;
+  rangesShown = true;
+}
+
+function fillTry(v) {
+  for (const f of TRY) {
+    const x = v[f.key];
+    document.getElementById("t_" + f.key).value = x === null || x === undefined ? "" : String(x);
+    document.getElementById("te_" + f.key).textContent = "";
+    document.getElementById("t_" + f.key).setAttribute("aria-invalid", "false");
+  }
+}
+
+function useLive() {
+  const s = lastState || {}, r = s.latest || {};
+  fillTry({ DO: s.do, pH: r.ph, ORP: s.orp, Cond: r.ec, Temp: r.temp });
+}
+
+async function runTry() {
+  const body = {};
+  for (const f of TRY) body[f.key] = document.getElementById("t_" + f.key).value.trim();
+  // Never fail silently: every outcome puts something in the result box.
+  let res, d;
+  try {
+    res = await fetch("/api/try", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)
+    });
+  } catch (e) {
+    return tryMessage("No reply from the server. Check that river_station.py is still running.");
+  }
+  if (res.status === 404)
+    return tryMessage("The running server is older than this page. Press Ctrl+C in its " +
+      "terminal, start river_station.py again, then press Predict.");
+  try { d = await res.json(); }
+  catch (e) {
+    return tryMessage(`The server returned an error (${res.status}). Check its terminal window.`);
+  }
+  const errs = d.errors || {};
+  for (const f of TRY) {
+    document.getElementById("te_" + f.key).textContent = errs[f.key] || "";
+    document.getElementById("t_" + f.key).setAttribute("aria-invalid", errs[f.key] ? "true" : "false");
+  }
+  if (!d.prediction) return tryMessage("Fix the boxes marked in red, then press Predict.");
+  renderTry(d.prediction);
+  if (d.prediction.ok) {
+    tryLog.unshift({ values: d.values, p: d.prediction });
+    tryLog = tryLog.slice(0, 15);
+    renderTryLog();
+  }
+  showTryResult();
+}
+
+function tryMessage(text) {
+  const box = document.getElementById("tryResult");
+  box.hidden = false;
+  box.innerHTML = `<div class="banner bad" style="margin:0;">${text}</div>`;
+  showTryResult();
+}
+
+function showTryResult() {
+  const box = document.getElementById("tryResult");
+  if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderTry(p) {
+  const box = document.getElementById("tryResult");
+  box.hidden = false;
+  if (!p.ok) { box.innerHTML = `<div class="muted">${p.reason}</div>`; return; }
+  const warn = p.unseen
+    ? `<div class="banner bad" style="margin:0 0 20px;">Outside the training data:
+        ${p.unseen.join(", ")}. The model has never seen such values, so this answer
+        is unreliable. The live assessment would show &ldquo;Cannot judge&rdquo;.</div>`
+    : "";
+  box.innerHTML = warn + `
+    <div class="two">
+      <div>
+        <div class="verdict" style="color:${QTEXT[p.status]}">${p.status}</div>
+        <div class="muted">${MEANING[p.status] || ""}${
+          p.wqi !== undefined ? " &middot; estimated WQI " + p.wqi : ""}</div>
+        <div class="scale">${scaleHTML(p)}</div>
+        <div style="margin-top:24px;">${probsHTML(p)}</div>
+      </div>
+      <div>${whyHTML(p, "")}</div>
+    </div>`;
+}
+
+function renderTryLog() {
+  document.getElementById("tryLogPanel").hidden = tryLog.length === 0;
+  const head = TRY.map(f => `<th>${f.key}</th>`).join("") + "<th>Result</th><th>WQI</th><th></th>";
+  const body = tryLog.map((t, i) => {
+    const cells = TRY.map(f => `<td class="num">${Number(t.values[f.key])}</td>`).join("");
+    return `<tr data-i="${i}">${cells}
+      <td><span class="q" style="background:${QCOLOR[t.p.status]}">${t.p.status}</span></td>
+      <td class="num">${t.p.wqi ?? ""}</td>
+      <td class="muted">${t.p.unseen ? "outside training data" : ""}</td></tr>`;
+  }).join("");
+  document.getElementById("tryLogBox").innerHTML =
+    `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function renderSamples(d) {
+  const box = document.getElementById("samplesBox");
+  if (!d.rows || !d.rows.length) {
+    box.innerHTML = `<p class="muted" style="padding:18px 26px;">Nothing saved yet.</p>`;
+    return;
+  }
+  const cols = [
+    ["sample_id","Sample",0], ["site","Site",0], ["timestamp","Time",0],
+    ["pH","pH",1], ["Cond_uS_cm","EC",1], ["Temp_C","Temp",1],
+    ["DO_mg_L","DO",1], ["ORP_V","ORP",1], ["TDS_ppm","TDS",1],
+    ["Level_pct","Level",1], ["probe_state","Probe",0], ["stable","Settled",0],
+    ["predicted_status","Predicted",0]
+  ];
+  const head = cols.map(c => `<th>${c[1]}</th>`).join("");
+  const body = d.rows.map(r => cols.map(c => {
+    let v = r[c[0]] ?? "";
+    if (c[0] === "timestamp" && v) v = v.replace("T", " ").slice(5);
+    if (c[0] === "predicted_status" && v) {
+      v = `<span class="q" style="background:${QCOLOR[v] || "#7c8d94"}">${v}</span>`;
+      return `<td>${v}</td>`;
+    }
+    return `<td class="${c[2] ? "num" : ""}">${v}</td>`;
+  }).join("")).map(tr => `<tr>${tr}</tr>`).join("");
+  box.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function render(s) {
+  lastState = s;
+  showRanges(s.training_range);
+  const dp = document.getElementById("dotProbe"), tp = document.getElementById("txtProbe");
+  dp.className = "dot " + (s.connected ? "live" : "bad");
+  tp.textContent = s.connected ? "probe live" : "probe not reading";
+  document.getElementById("tagline").textContent =
+    "Kerala river water quality — " + (s.source || "looking for the probe");
+
+  const unset = /no blynk token/i.test(s.blynk_error || "");
+  const db = document.getElementById("dotBlynk"), tb = document.getElementById("txtBlynk");
+  db.className = "dot " + (s.blynk_ok === true ? "live" : unset ? "warn" : s.blynk_ok === false ? "bad" : "");
+  tb.textContent = s.blynk_ok === true ? "Blynk sending"
+                 : unset ? "Blynk not set up"
+                 : s.blynk_ok === false ? "Blynk failing" : "Blynk idle";
+  document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+
+  const msgs = [];
+  if (!s.model_ok) {
+    const where = (s.model_searched && s.model_searched.length)
+      ? " Looked in: " + s.model_searched.map(p => `<code>${p}</code>`).join(", ") + "."
+      : "";
+    msgs.push(["bad",
+      "No predictions &mdash; the model could not be loaded." + where +
+      " One of those folders needs ordinal_classifier.py, wqi_regressor.py, artifacts_no_site/ and " +
+      "models_no_site/. Set <code>wq_ml_dir</code> in config.json, then restart."]);
+  }
+  if (s.blynk_ok === false && s.blynk_error)
+    msgs.push([unset ? "" : "bad", unset
+      ? "Nothing is going to Blynk yet. Put your device auth token in config.json and restart."
+      : s.blynk_error]);
+  if (!s.connected && s.source) msgs.push(["bad", "No reading from " + s.source + " for a few seconds."]);
+  document.getElementById("banners").innerHTML =
+    msgs.map(m => `<div class="banner ${m[0]}">${m[1]}</div>`).join("");
+
+  const r = s.latest || {};
+  for (const sr of SERIES) {
+    const el = document.getElementById("v_" + sr.key), v = r[sr.key];
+    if (v === null || v === undefined) { el.textContent = "—"; el.className = "val none"; }
+    else {
+      el.className = "val";
+      el.innerHTML = Number(v).toFixed(sr.dp) + (sr.unit ? `<span class="u">${sr.unit}</span>` : "");
+      if (last[sr.key] !== undefined && last[sr.key] !== v) {
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      }
+      last[sr.key] = v;
+    }
+    sparkline(document.getElementById("sp_" + sr.key),
+      (s.history || []).map(h => h[sr.key]).filter(x => x !== null && x !== undefined), sr.color);
+  }
+
+  const lv = document.getElementById("ch_level");
+  if (lv) {
+    const has = r.level !== null && r.level !== undefined;
+    lv.textContent = !has ? "no reading" : (r.wet ? "wet" : "dry — ignore the number");
+    lv.className = "chip" + (has && r.wet ? " on" : "");
+    lv.style.setProperty("--c", "#7b4fbf");
+  }
+  const ph = document.getElementById("ch_ph");
+  if (ph) {
+    const has = r.ph !== null && r.ph !== undefined;
+    ph.textContent = !has ? "no reading" : (r.stable ? "settled" : "still settling");
+    ph.className = "chip" + (has && r.stable ? " on" : "");
+    ph.style.setProperty("--c", "#008b80");
+  }
+
+  setVerdict(s.prediction);
+  setProbs(s.prediction);
+  setWhy(s);
+  drawChart(s.history);
+
+  document.getElementById("modelLine").textContent =
+    s.model_name ? `${s.model_name}${s.model_macro_f1 ? " · macro F1 " + s.model_macro_f1 : ""}` : "";
+
+  for (const [id, v] of [["doIn", s.do], ["orpIn", s.orp]]) {
+    const el = document.getElementById(id);
+    if (!el.dataset.unsent && document.activeElement !== el) el.value = v ?? "";
+  }
+  document.getElementById("countLine").textContent =
+    s.sample_count === 1 ? "1 saved" : s.sample_count + " saved";
+}
+
+async function loadBenchmark() {
+  let b;
+  try { b = await (await fetch("/api/benchmark")).json(); } catch (e) { return; }
+  if (!b.models || !b.models.length) return;
+  const rec = b.recommended && b.recommended.model_name;
+  const f = (v, d = 3) => v === null || v === undefined ? "&mdash;" : Number(v).toFixed(d);
+  const rows = [...b.models]
+    .sort((a, c) => ((c.test || {}).macro_f1 || 0) - ((a.test || {}).macro_f1 || 0))
+    .map(m => {
+      const t = m.test || {}, on = m.model === rec;
+      const name = m.short + (m.new ? " (new)" : "") + (on ? " &middot; in use" : "");
+      const s = on ? ' style="font-weight:700;color:var(--ink)"' : "";
+      return `<tr${s}><td>${name}</td><td>${m.type}</td>
+        <td class="num">${f(t.macro_f1)}</td><td class="num">${t.accuracy === undefined ? "&mdash;" : (t.accuracy * 100).toFixed(1) + "%"}</td>
+        <td class="num">${f((m.cross_site || {}).mean_macro_f1)}</td>
+        <td class="num">${f(m.legacy_claimed_f1, 2)}</td></tr>`;
+    }).join("");
+  document.getElementById("benchBox").innerHTML = `<table><thead><tr>
+      <th>Model</th><th>Type</th><th>Macro F1</th><th>Accuracy</th>
+      <th>New-river F1</th><th>Old claim</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById("benchNote").textContent =
+    `Every model scored on the same ${b.common_test_rows.toLocaleString()} held-out readings (${b.generated}). ` +
+    "Macro F1 counts each water class equally. New-river F1: trained on one site, tested on the other. " +
+    "Old claim: the figure in the previous write-up. Details in reports/benchmark.md.";
+}
+
+let lastCount = -1;
+async function poll() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    render(s);
+    if (s.sample_count !== lastCount) {
+      lastCount = s.sample_count;
+      renderSamples(await (await fetch("/api/samples")).json());
+    }
+  } catch (e) {}
+}
+
+async function applyInputs() {
+  const res = await fetch("/api/inputs", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      do: document.getElementById("doIn").value.trim(),
+      orp: document.getElementById("orpIn").value.trim()
+    })
+  });
+  const s = await res.json(), errs = s.errors || {};
+  for (const [k,id] of [["do","doIn"],["orp","orpIn"]]) {
+    document.getElementById(k + "Err").textContent = errs[k] || "";
+    const el = document.getElementById(id);
+    el.setAttribute("aria-invalid", errs[k] ? "true" : "false");
+    if (!errs[k]) delete el.dataset.unsent;   // a rejected value stays to be corrected
+  }
+  render(s);
+}
+
+async function saveSample() {
+  const msg = document.getElementById("saveMsg");
+  const res = await fetch("/api/sample", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      sample_id: document.getElementById("idIn").value.trim(),
+      site: document.getElementById("siteIn").value.trim(),
+      notes: document.getElementById("notesIn").value.trim()
+    })
+  });
+  const d = await res.json();
+  if (!res.ok) { msg.textContent = d.error; return; }
+  msg.textContent = d.warning || ("Saved " + d.saved);
+  document.getElementById("idIn").value = "";
+  document.getElementById("notesIn").value = "";
+  poll();
+}
+
+document.getElementById("applyBtn").addEventListener("click", applyInputs);
+document.getElementById("saveBtn").addEventListener("click", saveSample);
+document.getElementById("svgBtn").addEventListener("click", exportSVG);
+document.getElementById("pngBtn").addEventListener("click", exportPNG);
+
+document.getElementById("tryBtn").addEventListener("click", runTry);
+document.getElementById("tryLiveBtn").addEventListener("click", useLive);
+document.getElementById("tryClearBtn").addEventListener("click", () => {
+  fillTry({});
+  document.getElementById("tryResult").hidden = true;
+});
+document.getElementById("tryExamples").addEventListener("click", e => {
+  const ex = e.target.dataset && e.target.dataset.ex;
+  if (ex) { fillTry(EXAMPLES[ex]); runTry(); }
+});
+document.getElementById("tryLogBox").addEventListener("click", e => {
+  const tr = e.target.closest && e.target.closest("tr[data-i]");
+  if (tr) { fillTry(tryLog[+tr.dataset.i].values); runTry(); }
+});
+
+buildTiles();
+buildTry();
+loadBenchmark();
+poll();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

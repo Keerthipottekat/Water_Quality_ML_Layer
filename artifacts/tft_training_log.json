@@ -1,0 +1,87 @@
+{
+  "model": "TFT (Temporal Fusion Transformer)",
+  "epochs_trained": 13,
+  "best_val_f1": 0.9456,
+  "training_time_sec": 433.9,
+  "device": "cpu",
+  "epoch_log": [
+    {
+      "epoch": 1,
+      "loss": 0.07822,
+      "val_loss": 0.08184,
+      "val_macro_f1": 0.925
+    },
+    {
+      "epoch": 2,
+      "loss": 0.04382,
+      "val_loss": 0.08056,
+      "val_macro_f1": 0.9425
+    },
+    {
+      "epoch": 3,
+      "loss": 0.04271,
+      "val_loss": 0.0748,
+      "val_macro_f1": 0.9456
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0425,
+      "val_loss": 0.0827,
+      "val_macro_f1": 0.9206
+    },
+    {
+      "epoch": 5,
+      "loss": 0.04187,
+      "val_loss": 0.08707,
+      "val_macro_f1": 0.9435
+    },
+    {
+      "epoch": 6,
+      "loss": 0.04171,
+      "val_loss": 0.1033,
+      "val_macro_f1": 0.9401
+    },
+    {
+      "epoch": 7,
+      "loss": 0.04147,
+      "val_loss": 0.10312,
+      "val_macro_f1": 0.931
+    },
+    {
+      "epoch": 8,
+      "loss": 0.04122,
+      "val_loss": 0.09485,
+      "val_macro_f1": 0.9404
+    },
+    {
+      "epoch": 9,
+      "loss": 0.04111,
+      "val_loss": 0.10646,
+      "val_macro_f1": 0.9373
+    },
+    {
+      "epoch": 10,
+      "loss": 0.04078,
+      "val_loss": 0.09008,
+      "val_macro_f1": 0.9423
+    },
+    {
+      "epoch": 11,
+      "loss": 0.0408,
+      "val_loss": 0.10546,
+      "val_macro_f1": 0.9333
+    },
+    {
+      "epoch": 12,
+      "loss": 0.04077,
+      "val_loss": 0.09711,
+      "val_macro_f1": 0.9394
+    },
+    {
+      "epoch": 13,
+      "loss": 0.04061,
+      "val_loss": 0.09484,
+      "val_macro_f1": 0.9454
+    }
+  ]
+}

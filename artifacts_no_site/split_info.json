@@ -1,0 +1,48 @@
+{
+  "method": "StratifiedGroupKFold over site-day blocks, fold0=test fold1=val rest=train",
+  "seed": 26,
+  "n_folds": 7,
+  "embargo_minutes": 60,
+  "features": [
+    "DO",
+    "pH",
+    "ORP",
+    "Cond",
+    "Temp"
+  ],
+  "splits": {
+    "train": {
+      "rows": 74036,
+      "days": 79,
+      "classes": {
+        "Excellent": 1306,
+        "Good": 10490,
+        "Fair": 31355,
+        "Poor": 17201,
+        "Very Poor": 13684
+      }
+    },
+    "val": {
+      "rows": 12353,
+      "days": 16,
+      "classes": {
+        "Excellent": 749,
+        "Good": 3711,
+        "Fair": 3290,
+        "Poor": 2038,
+        "Very Poor": 2565
+      }
+    },
+    "test": {
+      "rows": 11022,
+      "days": 13,
+      "classes": {
+        "Excellent": 492,
+        "Good": 1803,
+        "Fair": 5187,
+        "Poor": 2569,
+        "Very Poor": 971
+      }
+    }
+  }
+}

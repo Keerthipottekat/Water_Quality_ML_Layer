@@ -1,0 +1,16 @@
+{
+  "window_len": 10,
+  "seq_features": [
+    "DO",
+    "pH",
+    "ORP",
+    "Cond",
+    "Temp"
+  ],
+  "n_train_windows": 69105,
+  "n_train_rows": 69123,
+  "n_val_windows": 14815,
+  "n_val_rows": 14833,
+  "n_test_windows": 14917,
+  "n_test_rows": 14935
+}

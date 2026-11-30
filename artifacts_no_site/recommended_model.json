@@ -1,0 +1,10 @@
+{
+  "model_name": "WQI Spline-GAM",
+  "model_file": "wqi_gam_full.pkl",
+  "macro_f1": 0.9973,
+  "accuracy": 0.9959,
+  "ordinal_mae": 0.0041,
+  "new_river_macro_f1": 0.9207,
+  "chosen_on": "test macro F1 of the no-site models (11_benchmark.py)",
+  "date": "2026-11-30"
+}

@@ -1,0 +1,12 @@
+{
+  "blynk_token": "As47bWLTpie4tWp8jcsNdzOb9GvjSBd9",
+  "blynk_server": "https://blynk.cloud",
+  "esp32_url": "http://192.168.0.171",
+  "serial_port": "auto",
+  "serial_baud": 115200,
+  "poll_interval_s": 2,
+  "push_interval_s": 30,
+  "wq_ml_dir": "",
+  "http_port": 8000,
+  "level_wet_mv": 150
+}
